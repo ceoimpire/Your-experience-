@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>THE EMPIRE EXPERIENCE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--gold:#d8b66a;--pale:#f3e4bd;--black:#080808;--muted:#b8b1a3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:#f7f3e9;font-family:'Cairo',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.serif{font-family:'Playfair Display',serif;letter-spacing:.04em}
+nav{position:fixed;z-index:20;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:17px 7%;background:linear-gradient(#080808dd,transparent);backdrop-filter:blur(5px)}
+.logo{font:600 18px 'Playfair Display',serif;letter-spacing:.18em;color:var(--pale)}.navlinks{display:flex;gap:25px;font-size:12px;color:#e6decd}.navlinks a:hover{color:var(--gold)}
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:130px 22px 80px;background:linear-gradient(180deg,#05050555,#080808 98%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=85') center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 5%,#050505a8 80%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:900px;animation:rise 1.3s ease both}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.32em;text-transform:uppercase}
+h1{font:600 clamp(48px,10vw,112px)/.98 'Playfair Display',serif;letter-spacing:.08em;margin:24px 0 20px;background:linear-gradient(110deg,#fff5d7,#c49a4b,#fff0c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(15px,2vw,19px);line-height:2;color:#e4ddcf;max-width:650px;margin:0 auto 32px}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--gold);padding:13px 27px;color:var(--pale);font-size:13px;letter-spacing:.06em;transition:.3s;background:#100e09a8}.btn:hover{background:var(--gold);color:#090909;transform:translateY(-3px)}
+.scroll{position:absolute;z-index:2;bottom:25px;color:#c8b98f;font-size:10px;letter-spacing:.3em}
+section{padding:105px 8%;position:relative}.section-head{text-align:center;max-width:720px;margin:0 auto 55px}.section-head .eyebrow{margin-bottom:15px}.section-head h2{font-size:clamp(30px,5vw,52px);font-weight:500;margin:0 0 15px;color:var(--pale)}.section-head p{color:var(--muted);line-height:2;margin:0}
+.manifesto{background:linear-gradient(135deg,#12100b,#080808 60%);text-align:center}.manifesto blockquote{font:500 clamp(26px,4vw,46px)/1.7 'Playfair Display',serif;color:#f4e5c0;max-width:950px;margin:0 auto}.manifesto blockquote span{color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1200px;margin:auto}
+.card{min-height:410px;position:relative;overflow:hidden;border:1px solid #b9955038;background:#111;display:flex;align-items:end;transition:.5s}
+.card img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;filter:brightness(.57);transition:.7s}.card:hover img{transform:scale(1.08);filter:brightness(.72)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050505 0%,transparent 75%)}
+.card-copy{position:relative;z-index:1;padding:27px}.card-copy small{color:var(--gold);letter-spacing:.2em;font:12px 'Playfair Display',serif}.card-copy h3{font:500 27px 'Playfair Display',serif;margin:9px 0}.card-copy p{color:#d0c8b8;font-size:13px;line-height:1.9;margin:0}
+.quote-band{padding:85px 8%;text-align:center;background:linear-gradient(90deg,#151109,#090909,#151109);border-block:1px solid #b9955033}.quote-band p{font:500 clamp(23px,4vw,42px)/1.6 'Playfair Display',serif;color:var(--pale);max-width:850px;margin:0 auto}.quote-band small{display:block;color:var(--gold);margin-top:18px;letter-spacing:.25em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1050px;margin:auto}.step{border-top:1px solid #9d7b3d;padding:22px 4px}.step b{font:28px 'Playfair Display',serif;color:var(--gold)}.step h3{font-size:18px;font-weight:600}.step p{font-size:13px;line-height:2;color:var(--muted)}
+.opportunity{background:linear-gradient(180deg,#0b0a08,#151109);text-align:center}.opportunity-box{max-width:800px;margin:auto;border:1px solid #b9955066;padding:clamp(28px,6vw,65px);background:linear-gradient(145deg,#17140d,#090909)}
+.opportunity-box h2{font:500 clamp(34px,6vw,60px) 'Playfair Display',serif;color:var(--pale);margin:10px 0 18px}.opportunity-box p{color:#c9c0af;line-height:2.1;font-size:14px}
+.note{font-size:11px!important;color:#a69b87!important;border-top:1px solid #ffffff1c;padding-top:18px;margin-top:25px}
+footer{padding:35px 8%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#a99f8e;font-size:11px;border-top:1px solid #ffffff15}.footer-logo{font:16px 'Playfair Display',serif;color:var(--gold);letter-spacing:.18em}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@media(max-width:800px){.navlinks{gap:12px;font-size:10px}.cards{grid-template-columns:1fr;max-width:520px}.card{min-height:360px}.steps{grid-template-columns:1fr;gap:8px}section{padding:78px 7%}.logo{font-size:14px}}
+@media(max-width:430px){nav{padding:14px 5%}.navlinks{gap:9px}.navlinks a{font-size:9px}.hero{background-position:58% center}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#home">THE EMPIRE</a>
+  <div class="navlinks"><a href="#vision">الرؤية</a><a href="#mindset">العقلية</a><a href="#journey">الرحلة</a><a href="#opportunity">اكتشفي</a></div>
+</nav>
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">A NEW PERSPECTIVE · A NEW CHAPTER</div>
+    <h1>THE EMPIRE<br>EXPERIENCE</h1>
+    <p>ماشي مجرد أحلام نشوفوها من بعيد...<br>هي رؤية، عقلية، وخطوات صغيرة نبنيو بيها المستقبل اللي نطمحولو.</p>
+    <a class="btn" href="#vision">اكتشفي التجربة <span>✦</span></a>
+  </div>
+  <div class="scroll">SCROLL TO EXPLORE　⌄</div>
+</header>
+
+<section class="manifesto" id="vision">
+  <div class="section-head reveal"><div class="eyebrow">THE VISION</div><h2>الحياة تبدأ بفكرة</h2><p>كل واحد فينا عندو صورة للحياة اللي يتمناها. الفرق الحقيقي يبدأ كي تتحول الصورة لهدف، والهدف لخطة.</p></div>
+  <blockquote class="reveal">"ما تخليش أحلامك تبقى غير صور في هاتفك...<br><span>خليها تلهمك باش تبني طريقك.</span>"</blockquote>
+</section>
+
+<section id="mindset">
+  <div class="section-head reveal"><div class="eyebrow">THINK · GROW · BUILD</div><h2>ثلاثة عوالم. رؤية واحدة.</h2><p>الفخامة ماشي غير مظاهر؛ هي كذلك اختيارات واعية، معرفة، وتطوير مستمر.</p></div>
+  <div class="cards">
+    <article class="card reveal"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=85" alt="مدينة عالمية ليلاً"><div class="card-copy"><small>01 / DREAM LIFE</small><h3>وسّعي عالمك</h3><p>سفر، اكتشاف، تجارب جديدة، وذكريات تستاهل تتعاش.</p></div></article>
+    <article class="card reveal"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="مكتب عمل أنيق"><div class="card-copy"><small>02 / MILLIONAIRE MINDSET</small><h3>طوّري عقليتك</h3><p>تعلمي، خططي، افهمي قيمة الوقت، وابني أهدافك بوعي.</p></div></article>
+    <article class="card reveal"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" alt="سيارة فاخرة"><div class="card-copy"><small>03 / LUXURY LIFESTYLE</small><h3>اختاري طموحك</h3><p>خلي الأشياء اللي تلهمك تذكرك علاش حابة تتقدمي.</p></div></article>
+  </div>
+</section>
+
+<div class="quote-band reveal"><p>“النجاح ماشي لقطة سينمائية...<br>هو قرارات صغيرة تتعاود كل يوم.”</p><small>YOUR MINDSET SHAPES YOUR JOURNEY</small></div>
+
+<section id="journey">
+  <div class="section-head reveal"><div class="eyebrow">YOUR NEXT CHAPTER</div><h2>كل رحلة عندها بداية</h2><p>ما تحتاجيش تعرفي كل التفاصيل من اليوم الأول. ابدئي بالفهم، وبعدها قرري على أساس معلومات واضحة.</p></div>
+  <div class="steps">
+    <div class="step reveal"><b>01</b><h3>اكتشفي</h3><p>خذي وقتك باش تتعرفي على الأفكار والمجالات الجديدة اللي ممكن تهمك.</p></div>
+    <div class="step reveal"><b>02</b><h3>افهمي</h3><p>اسألي على طبيعة النشاط، طريقة العمل، الشروط، الوقت المطلوب وأي تكاليف محتملة.</p></div>
+    <div class="step reveal"><b>03</b><h3>قرري بوعي</h3><p>قارني المعلومات بظروفك وأهدافك، وما تاخذي حتى قرار قبل ما تكون الصورة واضحة.</p></div>
+  </div>
+</section>
+
+<section class="opportunity" id="opportunity">
+  <div class="opportunity-box reveal">
+    <div class="eyebrow">BEYOND THE INSPIRATION</div>
+    <h2>Curious to know more?</h2>
+    <p>إذا حبيتي تعرفي على المشروع اللي نشارك فيه، نقدر نشرحلك طبيعة النشاط، كيفاش تتم المشاركة، الشروط والتكاليف إن وُجدت، والمعلومات الرسمية المتاحة.</p>
+    <a class="btn" href="#contact">اطلبي التفاصيل <span>↗</span></a>
+    <p class="note">الإلهام ما هوش وعد بالثراء أو بنتائج مضمونة. أي فرصة لازم تتفهم مليح قبل المشاركة، والنتائج تختلف حسب الظروف والجهد والمخاطر.</p>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:55px;padding-bottom:65px;text-align:center">
+  <div class="eyebrow">LET'S START WITH A CONVERSATION</div>
+  <h2 style="font:500 clamp(28px,5vw,46px) 'Playfair Display',serif;color:var(--pale);margin:15px 0">كل سؤال يستاهل إجابة واضحة.</h2>
+  <p style="color:var(--muted);font-size:13px;line-height:2">للتواصل ومعرفة التفاصيل، راسليني عبر حسابك الرسمي على Instagram.</p>
+  <a class="btn" href="https://www.instagram.com/ceo_empire2030/" target="_blank" rel="noopener">VISIT INSTAGRAM ↗</a>
+</section>
+
+<footer><div class="footer-logo">THE EMPIRE EXPERIENCE</div><div>Dream with purpose. Build with knowledge.</div><div>© 2026</div></footer>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
